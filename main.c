@@ -1,21 +1,31 @@
 #include <stdio.h>
 #include <string.h>
 
+#define STR_CAPACITY 100
+
 int main(void)
 {
-    char str[100];
-    int len;
-    int i;
-    char temp;
+    char str[STR_CAPACITY];
 
-    scanf("%s", str);
-    len = strlen(str);
-
-    for (i = 0; i < len / 2; i++)
+    if (scanf("%99s", str) != 1)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        return 1;
+    }
+
+    size_t len = strlen(str);
+    if (len > 0)
+    {
+        char *left = str;
+        char *right = str + len - 1;
+
+        while (left < right)
+        {
+            char temp = *left;
+            *left = *right;
+            *right = temp;
+            left++;
+            right--;
+        }
     }
 
     printf("%s", str);
